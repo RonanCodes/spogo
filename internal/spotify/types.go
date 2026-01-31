@@ -52,3 +52,14 @@ type Queue struct {
 	CurrentlyPlaying *Item  `json:"currently_playing,omitempty"`
 	Queue            []Item `json:"queue"`
 }
+
+type RecentlyPlayedItem struct {
+	Item     Item   `json:"item"`
+	PlayedAt string `json:"played_at"`
+}
+
+type RecentlyPlayedResult struct {
+	Items  []RecentlyPlayedItem `json:"items"`
+	Total  int                  `json:"total"`
+	Cursor string               `json:"cursor,omitempty"`
+}

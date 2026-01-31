@@ -41,6 +41,7 @@ type CLI struct {
 	Queue   QueueCmd   `kong:"cmd,help='Queue operations.'"`
 	Library LibraryCmd `kong:"cmd,help='Library operations.'"`
 	Device  DeviceCmd  `kong:"cmd,help='Playback devices.'"`
+	History HistoryCmd `kong:"cmd,help='Recently played tracks.'"`
 }
 
 type Globals struct {

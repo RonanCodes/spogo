@@ -121,6 +121,19 @@ type queueResponse struct {
 	Queue            []trackItem `json:"queue"`
 }
 
+type recentlyPlayedResponse struct {
+	Items []struct {
+		Track    trackItem `json:"track"`
+		PlayedAt string    `json:"played_at"`
+	} `json:"items"`
+	Cursors *struct {
+		After  string `json:"after"`
+		Before string `json:"before"`
+	} `json:"cursors,omitempty"`
+	Limit int    `json:"limit"`
+	Next  string `json:"next,omitempty"`
+}
+
 type libraryResponse struct {
 	Items []struct {
 		Track trackItem `json:"track"`

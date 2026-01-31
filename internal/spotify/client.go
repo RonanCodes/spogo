@@ -409,3 +409,39 @@ func (c *Client) currentUserID(ctx context.Context) (string, error) {
 	}
 	return raw.ID, nil
 }
+
+func (c *Client) RecentlyPlayed(ctx context.Context, limit int, before, after string) (RecentlyPlayedResult, error) {
+	params := url.Values{}
+	if limit > 0 {
+		params.Set("limit", fmt.Sprint(limit))
+	}
+	if before != "" {
+		params.Set("before", before)
+	}
+	if after != "" {
+		params.Set("after", after)
+	}
+
+	var raw recentlyPlayedResponse
+	if err := c.get(ctx, "/me/player/recently-played", params, &raw); err != nil {
+		return RecentlyPlayedResult{}, err
+	}
+
+	items := make([]RecentlyPlayedItem, 0, len(raw.Items))
+	for _, item := range raw.Items {
+		items = append(items, RecentlyPlayedItem{
+			Item:     mapTrack(item.Track),
+			PlayedAt: item.PlayedAt,
+		})
+	}
+
+	result := RecentlyPlayedResult{
+		Items: items,
+		Total: len(items),
+	}
+	if raw.Cursors != nil && raw.Cursors.After != "" {
+		result.Cursor = raw.Cursors.After
+	}
+
+	return result, nil
+}

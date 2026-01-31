@@ -176,3 +176,7 @@ func (c *ConnectClient) AddTracks(ctx context.Context, playlistID string, uris [
 func (c *ConnectClient) RemoveTracks(ctx context.Context, playlistID string, uris []string) error {
 	return fmt.Errorf("%w: remove tracks not supported in connect engine yet", ErrUnsupported)
 }
+
+func (c *ConnectClient) RecentlyPlayed(ctx context.Context, limit int, before, after string) (RecentlyPlayedResult, error) {
+	return RecentlyPlayedResult{}, fmt.Errorf("%w: recently played not supported in connect engine yet", ErrUnsupported)
+}
